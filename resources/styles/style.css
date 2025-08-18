@@ -1,0 +1,269 @@
+:root{
+    --bg1:#0b1026;
+    --bg2:#1a2a6c;
+    --bg3:#f02fc2;
+    --glass:rgba(255,255,255,0.10);
+    --border:rgba(255,255,255,0.18);
+    --accent:#22d3ee;  /* cyan */
+    --accent2:#f59e0b; /* amber */
+    --accent3:#ef4444; /* red */
+    --text:#ffffff;
+    --muted:rgba(255,255,255,0.75);
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 700px at 10% 10%, rgba(240,47,194,0.25), transparent 60%),
+      radial-gradient(900px 700px at 90% 0%, rgba(34,211,238,0.25), transparent 60%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+    overflow:hidden; /* single view, no scroll */
+    padding:20px;
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap:20px;
+    height:calc(100vh - 40px);
+  }
+  
+  .card{
+    height:100%;
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:18px;
+    backdrop-filter: blur(10px);
+    box-shadow:0 20px 60px rgba(0,0,0,0.35);
+  }
+  
+  /* LEFT PANEL */
+  .left{
+    display:flex;
+    flex-direction:column;
+    padding:16px;
+    min-width:0;
+  }
+  
+  .totals{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin-bottom:12px;
+    user-select:none;
+  }
+  #sumNow{
+    font-weight:800;
+    font-size: clamp(64px, 3.8vw, 36px);
+    background: linear-gradient(90deg, var(--accent), #7c3aed);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    -webkit-text-stroke: 2px #363535;
+  }
+  .sep{
+    opacity:.7;
+    font-size: 64px;
+    -webkit-text-stroke: 1px #363535;
+  }
+  #budgetCap{
+    font-weight:700;
+    font-size: clamp(54px, 2.6vw, 28px);
+    color:var(--muted);
+    stroke: #000;
+    -webkit-text-stroke: 2px #363535;
+  }
+  
+  .tx{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0 10px; /* pill rows */
+    table-layout:fixed;
+  }
+  .tx thead th{
+    text-align:left;
+    font-weight:600;
+    color:var(--muted);
+    padding:4px 8px;
+  }
+  .tx thead th.right{ text-align:right; }
+  
+  .tx tbody tr{
+    background:rgba(255,255,255,0.08);
+    border:1px solid var(--border);
+    border-radius:12px;
+  }
+  .tx tbody td{
+    padding:10px 12px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .tx tbody td:first-child{ border-top-left-radius:12px; border-bottom-left-radius:12px; }
+  .tx tbody td:last-child{ border-top-right-radius:12px; border-bottom-right-radius:12px; }
+  .right{text-align:right}
+  .amount.neg{ color: var(--accent3); font-weight:700; }
+  .amount.pos{ color: #22c55e; font-weight:700; }
+  
+  /* RIGHT PANEL */
+  .right{
+    display:flex;
+    flex-direction:column;
+    padding:16px;
+  }
+  .right h1{
+    margin:0 0 12px 0;
+    font-weight:800;
+    font-size: clamp(64px, 3vw, 34px);
+    background: linear-gradient(90deg, #f59e0b, #ef4444, #22d3ee);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    text-align:center;
+    -webkit-text-stroke: 2px #363535;
+  }
+  /* #photo {
+    border-radius: 14px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  } */
+
+  .photo-wrap {
+    width: 100%;
+    max-height: calc(100% - 60px); /* leave space for greeting/header */
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .photo-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain; /* keeps proportions, letterboxes if needed */
+  }
+  
+  /* Responsive */
+  @media (max-width: 1100px){
+    .grid{ grid-template-columns:1fr; }
+    .right{ order:-1; }
+  }
+
+  .two-col {
+    display: flex;
+    height: 100vh;
+  }
+  
+  .col-left, .col-right {
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  
+  .col-left {
+    border-right: 4px solid #222; /* optional divider */
+  }
+  
+  .col-right {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* left-align content, full width */
+  }
+  
+  
+
+  /* Layout hardening so columns are full width, not squished */
+.two-col{
+    display:flex;
+    width:100%;
+    max-width:1600px;
+    margin:0 auto;
+    gap:20px;
+    height:100vh; /* keep your existing intent */
+  }
+  .col-left, .col-right{
+    flex:1 1 0;
+    min-width:0;          /* prevent flex overflow issues */
+  }
+  .col-right{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;  /* full-width children */
+  }
+  
+  /* Make the photo consume vertical space so cards sit at bottom */
+  .photo-wrap{
+    flex:1 1 auto;        /* grows to fill column */
+  }
+  
+  /* Mortgage section sits under photo, full width, small footprint */
+  .mortgage-section{
+    flex:0 0 auto;
+    margin-top:12px;
+    width:100%;
+  }
+  .mortgage-section h2{
+    font-size:.9rem;
+    margin:0 0 8px 0;
+    color:var(--muted);
+  }
+  
+  /* Three small horizontal cards */
+  .home-cards{
+    display:flex;
+    gap:10px;
+    justify-content:space-between;
+  }
+  .home-card{
+    flex:1 1 0;
+    min-width:0;
+    padding:8px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--glass);
+    text-align:center;
+    font-size:.8rem;
+    color:var(--text);
+    box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  }
+  
+  /* Title uses your accent gradient */
+  .home-card h3{
+    margin:0 0 4px 0;
+    font-size:.9rem;
+    font-weight:800;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .home-card .time{
+    margin:0 0 6px 0;
+    color:var(--muted);
+    font-weight:600;
+  }
+  
+  /* Slim themed progress bar */
+  .progress-bar{
+    width:100%;
+    height:8px;
+    background:rgba(255,255,255,0.12);
+    border:1px solid var(--border);
+    border-radius:5px;
+    overflow:hidden;
+  }
+  .progress-bar > div{
+    height:100%;
+    width:0; /* JS sets width% */
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width .35s ease;
+  }
+  
+  /* Optional: responsive stack under 900px */
+  @media (max-width: 900px){
+    .home-cards{ flex-direction:column; }
+  }
+  

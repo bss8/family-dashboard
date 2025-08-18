@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Family Budget Tracker Dashboard - Visualize purchases and spending from Fidelity, Chase, and other sources.">
+  <meta name="author" content="Borislav Sabotinov">
+<title>Family Dashboard</title>
+<link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+
+<div class="two-col">
+  <!-- Left column -->
+  <div class="col-left card left">
+    <div class="totals">
+      <span id="sumNow">$0</span>
+      <span class="sep">/</span>
+      <span id="budgetCap">$800</span>
+    </div>
+    <table class="tx" id="budget-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Merchant</th>
+          <th>Amount</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Right column -->
+<div class="col-right card right">
+    <h1 id="greeting">Hello!</h1>
+    <div class="photo-wrap">
+      <img id="photo" src="/images/photos/img5.png" alt="Slideshow">
+    </div>
+  
+    <!-- Mortgage Payoff Section -->
+    <div class="mortgage-section">
+      <div class="home-cards">
+        <div class="home-card" id="home-1">
+          <h3 id="home-1-name">Fossilwood</h3>
+          <p class="time"><span id="home-1-time"></span></p>
+          <div class="progress-bar"><div id="home-1-progress"></div></div>
+        </div>
+        <div class="home-card" id="home-2">
+          <h3 id="home-2-name">Sandrock</h3>
+          <p class="time"><span id="home-2-time"></span></p>
+          <div class="progress-bar"><div id="home-2-progress"></div></div>
+        </div>
+        <div class="home-card" id="home-3">
+          <h3 id="home-3-name">Shaker</h3>
+          <p class="time"><span id="home-3-time"></span></p>
+          <div class="progress-bar"><div id="home-3-progress"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="scripts/config.js"></script>
+<script src="scripts/script.js"></script>
+</body>
+</html>
